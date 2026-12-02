@@ -1,0 +1,31 @@
+{
+  "name": "karma-ladder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.18.0" },
+  "scripts": {
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test src/server/*.test.ts",
+    "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.client.json"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.6",
+    "@devvit/web": "0.15.6",
+    "@hono/node-server": "2.1.6",
+    "devvit": "0.15.6",
+    "hono": "4.13.17",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.7"
+  }
+}
