@@ -1,4 +1,4 @@
-export type Puzzle = { day: string; start: string; target: string; optimal: number };
+export type Puzzle = { day: string; start: string; target: string; optimal: number; suggestedBy?: string };
 export type Result = { steps: number; elapsedMs: number; grid: string };
 export type Leader = Pick<Result, 'steps' | 'elapsedMs'> & { username: string };
 export type Daily = {

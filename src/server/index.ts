@@ -2,13 +2,14 @@ import { serve } from '@hono/node-server';
 import { context, createServer, getServerPort, reddit, redis } from '@devvit/web/server';
 import { Hono } from 'hono';
 import type { Daily, Leader, Puzzle, Result } from '../shared/api.ts';
-import { DAY_MS, dailyPuzzle, dayKey, dayNumber, MAX_STEPS, normalizeWord, resultGrid, suggestion, validateMove, validatePath } from './puzzle.ts';
+import { DAY_MS, dayKey, dayNumber, MAX_STEPS, normalizeWord, resultGrid, scheduledPuzzle, suggestion, validateMove, validatePath } from './puzzle.ts';
 
 const app = new Hono();
 const retention = 90 * 86_400;
 const validDay = /^\d{4}-\d{2}-\d{2}$/;
 const keys = {
   puzzles: 'ladders:puzzles',
+  credit: (day: string) => `ladders:${day}:credit`,
   attempts: (day: string) => `ladders:${day}:attempts`,
   results: (day: string) => `ladders:${day}:results`,
   scores: (day: string) => `ladders:${day}:scores`,
@@ -29,8 +30,9 @@ const postDay = () => {
 
 async function puzzleFor(day: string): Promise<Puzzle> {
   const stored = await redis.hGet(keys.puzzles, day);
-  if (stored) return { day, ...JSON.parse(stored) };
-  return dailyPuzzle(day);
+  if (!stored) return scheduledPuzzle(day);
+  const suggestedBy = await redis.get(keys.credit(day));
+  return scheduledPuzzle(day, JSON.parse(stored), suggestedBy);
 }
 
 async function leadersFor(day: string): Promise<Leader[]> {
@@ -163,7 +165,11 @@ app.post('/api/suggest', async (c) => {
   for (let offset = 1; offset <= 30; offset++) {
     const day = dayKey((dayNumber(today) + offset) * DAY_MS);
     if (day <= dayKey()) continue;
-    if (await redis.hSetNX(keys.puzzles, day, JSON.stringify(pair))) return c.json({ day });
+    if (await redis.hSetNX(keys.puzzles, day, JSON.stringify(pair))) {
+      const expiration = new Date((dayNumber(day) + 90) * DAY_MS);
+      await redis.set(keys.credit(day), username, { expiration });
+      return c.json({ day });
+    }
   }
   await redis.hDel(used, [username]);
   return c.json({ error: 'The next 30 days are full. Try again tomorrow.' }, 409);

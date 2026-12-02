@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dailyPuzzle, dayKey, shortestPath, suggestion, validateMove, validatePath, resultGrid } from './puzzle.ts';
+import { dailyPuzzle, dayKey, scheduledPuzzle, shortestPath, suggestion, validateMove, validatePath, resultGrid } from './puzzle.ts';
 import { ladders } from './words.ts';
 
 test('all bundled paths are valid and UTC selection rotates deterministically', () => {
@@ -37,4 +37,12 @@ test('suggestions are normalized and require a nontrivial solvable path', () => 
   assert.equal(suggestion('cold', 'xxxxx'), undefined);
   assert.equal(suggestion('cold', 'plant'), undefined);
   assert.equal(resultGrid(['cold', 'cord', 'word'], 'word'), '⬛🟩⬛🟩\n⬛🟩🟩🟩\n🟩🟩🟩🟩');
+});
+
+test('scheduled contributions keep their puzzle after username credit expires', () => {
+  const day = '2026-12-03';
+  const pair = suggestion('cold', 'warm')!;
+  assert.deepEqual(scheduledPuzzle(day, pair, 'wordmoth'), { ...pair, day, suggestedBy: 'wordmoth' });
+  assert.deepEqual(scheduledPuzzle(day, pair), { ...pair, day });
+  assert.deepEqual(scheduledPuzzle(day), dailyPuzzle(day));
 });

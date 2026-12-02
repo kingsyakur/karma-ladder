@@ -44,6 +44,15 @@ export function dailyPuzzle(day: string): Puzzle {
   return { day, ...curated[index] };
 }
 
+export function scheduledPuzzle(
+  day: string,
+  pair?: Pick<Puzzle, 'start' | 'target' | 'optimal'>,
+  suggestedBy?: string
+): Puzzle {
+  if (!pair) return dailyPuzzle(day);
+  return { ...pair, day, ...(suggestedBy && { suggestedBy }) };
+}
+
 export function validateMove(previous: string, next: string, path: readonly string[]): string | undefined {
   if (!differsByOne(previous, next)) return 'Change exactly one letter.';
   if (!words.has(next)) return 'That word isn’t in our dictionary.';

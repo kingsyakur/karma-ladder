@@ -9,7 +9,7 @@
 3. Reach the target. The fastest time breaks ties between players with the same move count; the first completed ranked attempt is final. Undoing changes your final path length but does not reset the clock.
 4. See your UTC streak and the top ten players. Choose **Share result** to review your spoiler-free grid and explicitly post it from your Reddit account in the pinned score thread. Green tiles mark positions that already match the target.
 
-Older puzzles and signed-out sessions are playable as practice. Signed-in players can suggest a matched-length pair via **Suggest a ladder**. The server accepts only dictionary pairs with an optimal path of 2–8 moves, and gives accepted pairs the next unclaimed future date within 30 days.
+Older puzzles and signed-out sessions are playable as practice. Signed-in players can suggest a matched-length pair via **Suggest a ladder**. The server accepts only dictionary pairs with an optimal path of 2–8 moves, gives accepted pairs the next unclaimed future date within 30 days, and displays the contributor’s Reddit username with the puzzle for up to 90 days after it goes live.
 
 ## Development
 

@@ -5,7 +5,7 @@ import { Hono } from 'hono';
 import { DAY_MS, dayKey, normalizeWord, resultGrid, suggestion, validateMove, validatePath } from '../src/server/puzzle.ts';
 
 const app = new Hono();
-const puzzle = { day: dayKey(), start: 'cold', target: 'warm', optimal: 4 };
+const puzzle = { day: dayKey(), start: 'cold', target: 'warm', optimal: 4, suggestedBy: 'wordmoth' };
 const username = 'preview_climber';
 let startedAt;
 let result;
